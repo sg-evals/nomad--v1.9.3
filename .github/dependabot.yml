@@ -1,0 +1,52 @@
+# Copyright (c) HashiCorp, Inc.
+# SPDX-License-Identifier: BUSL-1.1
+
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "09:00"
+    labels:
+      - "theme/dependencies"
+  - package-ecosystem: gomod
+    directory: "/api"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "09:00"
+    labels:
+      - "theme/dependencies"
+      - "theme/api"
+  - package-ecosystem: npm
+    directory: "/ui"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "09:00"
+    labels:
+      - "theme/dependencies"
+      - "theme/ui"
+  - package-ecosystem: npm
+    directory: "/website"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "09:00"
+    assignees:
+      - "@hashicorp/web-platform"
+    labels:
+      - "theme/dependencies"
+      - "theme/website"
+  - package-ecosystem: github-actions
+    open-pull-requests-limit: 5
+    directory: /
+    labels:
+      - "theme/dependencies"
+      - "theme/ci"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "09:00"
